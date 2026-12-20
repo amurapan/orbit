@@ -173,6 +173,7 @@ public final class StateChecks extends Instrumentation {
       JSONObject duplicate =
           new JSONObject(backup)
               .put("favorites", new JSONArray(Arrays.asList("0|pkg/A", "0|pkg/A")));
+      duplicate.remove("orbitSlots");
       store.importBackup(duplicate.toString());
       check(store.list("favorites").size() == 1, "deduplicates favorites");
       Store.Widget widget = new Store.Widget();
