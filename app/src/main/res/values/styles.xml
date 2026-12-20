@@ -1,0 +1,34 @@
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:fontFamily">@font/onest</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#080E1B</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">#9E3F14</item>
+        <item name="colorAccent">#9E3F14</item>
+        <item name="alertDialogTheme">@style/TihoDialog</item>
+    </style>
+    <style name="AppTheme.Dark" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:fontFamily">@font/onest</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#080E1B</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">#FFB679</item>
+        <item name="colorAccent">#FFB679</item>
+        <item name="alertDialogTheme">@style/TihoDialogDark</item>
+    </style>
+    <style name="TihoDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:fontFamily">@font/onest</item>
+        <item name="colorAccent">#9E3F14</item>
+        <item name="android:textColorPrimary">#131925</item>
+    </style>
+    <style name="TihoDialogDark" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:fontFamily">@font/onest</item>
+        <item name="colorAccent">#FFB679</item>
+        <item name="android:textColorPrimary">#FAF6EE</item>
+    </style>
+</resources>

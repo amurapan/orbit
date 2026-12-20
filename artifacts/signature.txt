@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Tiho, OU=Independent Android application
+Signer #1 certificate SHA-256 digest: 5b2fc871bec0ce5abadd88a85f5d1199e9bedb691f1b89dd7c6335678a4706f2
+Signer #1 certificate SHA-1 digest: 121035632e555347c4d94c0f796db9f875833b2c
+Signer #1 certificate MD5 digest: f94458e5d6ed1aaafebd09edb3645800
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: d994a5a7cc5495cacd49eab56f92989f299d88938b13d70f468a6e54f59b47f5
+Signer #1 public key SHA-1 digest: 1daa8d29c2cad926e21598d56ecc80c03d74290d
+Signer #1 public key MD5 digest: 218cbfc1aa73592c48640d63e041f2ea

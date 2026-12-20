@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="#E3E9DD" android:gravity="center_vertical">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LIVE AND INTERACTIVE" android:textColor="#526747" android:textSize="11sp" />
+    <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Counter: 0" android:textColor="#252B26" android:textSize="24sp" />
+    <Button android:id="@+id/increment" android:layout_width="match_parent" android:layout_height="48dp" android:text="Increment" />
+</LinearLayout>

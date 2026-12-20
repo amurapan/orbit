@@ -1,0 +1,25 @@
+Tiho 2.0
+
+The Gradle Wrapper, including gradlew, gradlew.bat and gradle/wrapper/gradle-wrapper.jar,
+comes from Gradle 8.14.3 and is licensed under the Apache License 2.0.
+https://github.com/gradle/gradle/tree/v8.14.3
+See gradle-LICENSE.txt.
+
+AndroidX AppCompat 1.7.1, AndroidX ExifInterface 1.4.2, the AndroidX dependencies
+and the Kotlin standard libraries use the Apache License 2.0.
+https://android.googlesource.com/platform/frameworks/support/
+The app includes the Apache 2.0 text in app/src/main/assets/third-party-notices.txt.
+JUnit is used for local tests.
+
+Onest variable typeface
+Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
+SIL Open Font License, Version 1.1. See onest-OFL.txt.
+Source: https://github.com/google/fonts/tree/main/ofl/onest
+
+The supplied landscape artwork was generated for Tiho. Launcher controls and line icons
+are drawn in app code. Installed application logos, shortcuts and widget content are
+supplied by the corresponding applications on the device.
+No Olauncher source code, resources, assets or binaries are included.
+
+The material-components and material-icons license files in this directory are
+historical notices from the earlier Material version of the launcher.

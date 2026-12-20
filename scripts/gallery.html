@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Тихо · Горизонт</title>
+<style>
+@font-face{font-family:Onest;src:url(assets/onest.ttf) format('truetype');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{font-family:Onest,system-ui,sans-serif;background:#0d171b;color:#fff7e9;--muted:#a0b3b9;--sun:#ffb478}
+body{max-width:1120px;margin:auto;padding:0 36px 48px;letter-spacing:-.022em}
+header,.brand,.actions,.section,footer{display:flex;align-items:center;gap:16px}
+header{padding:38px 0 32px;justify-content:space-between}
+.brand{gap:12px}
+.brand svg{width:46px}
+h1,h2,p,figure{margin:0}
+h1{font-size:36px;font-weight:610;letter-spacing:-.055em}
+small{font-weight:480;font-size:14px;color:var(--muted)}
+a,button{font:inherit;color:inherit;text-decoration:none}
+.actions a{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:24px;font-size:15px;font-weight:550}
+.actions a:first-child{border:1px solid #415457}
+.actions .download{background:var(--sun);color:#1d1c18}
+.actions svg{width:18px}
+.actions a:hover,dialog button:hover{filter:brightness(1.14)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:5px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+figure{min-width:0}
+figure a{display:block;position:relative;border-radius:10% / 4.6%;overflow:hidden;box-shadow:0 5px 24px #0003;outline:1px solid #ffffff12;cursor:zoom-in}
+img{display:block;width:100%;height:auto}
+.gallery img{aspect-ratio:6/13;object-fit:contain;background:#18272a}
+figcaption{display:flex;gap:10px;font-size:16px;align-items:center;margin:16px 2px 0;font-weight:480}
+figcaption span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.section{padding-top:44px;margin:46px 0 26px;border-top:1px solid #2a3c40;justify-content:space-between}
+h2{font-size:30px;font-weight:550;letter-spacing:-.045em}
+#detail{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+footer{border-top:1px solid #2a3c40;margin-top:50px;padding-top:22px;justify-content:space-between;font-size:14px;color:var(--muted)}
+footer a{text-underline-offset:4px;text-decoration:underline;color:#fff7e9}
+dialog{border:0;background:transparent;padding:0;max-width:98vw;max-height:98dvh;color:inherit;overflow:visible}
+dialog::backdrop{background:#071113ed}
+dialog img{width:auto;max-height:min(89dvh,calc(98dvh - 58px));max-width:96vw;border-radius:24px;touch-action:pan-y pinch-zoom}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+button{cursor:pointer;border:0;background:#2a3c40;width:42px;height:42px;border-radius:50%;font-size:22px}
+dialog .bar p{flex-grow:1;text-align:center}
+dialog .exit{position:fixed;top:18px;right:18px}
+body:has(dialog[open]){overflow:hidden}
+@media (max-width:810px){
+body{padding:0 18px 32px}
+header,footer{flex-wrap:wrap}
+header{padding-top:22px;gap:14px}
+header .brand{gap:8px}
+.brand svg{width:38px}
+h1{font-size:30px}
+.actions{gap:9px}
+.actions a{font-size:14px;padding:11px 14px}
+.gallery{gap:14px}
+#detail{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}
+figcaption{font-size:14px;margin-top:12px}
+}
+@media (max-width:590px){
+header{display:block}
+.actions{margin-top:18px}
+.gallery:first-of-type{grid-auto-columns:78%;grid-template-columns:none;grid-auto-flow:column;overflow:auto;scroll-snap-type:x mandatory;padding:4px 18px 10px;margin:0 -18px;scroll-padding-inline:18px}
+figure{scroll-snap-align:start}
+#detail{grid-template-columns:repeat(2,minmax(0,1fr))}
+.section{padding-top:28px;margin:28px 0 18px}
+h2{font-size:23px}
+figcaption{font-size:13px;gap:6px}
+.section small{display:none}
+}
+</style>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 58 50" aria-hidden="true"><path d="M7 24a22 22 0 0 1 44 0" fill="#ffb478"/><path d="M3 33h52M13 43h21m10 0h1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+  <h1>Тихо</h1><small>Горизонт · 2.0</small>
+ </div>
+ <nav class="actions">
+ <a href="tiho-horizon-tour.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg>Видео</a>
+ <a class="download" href="tiho-2.0.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Скачать APK</a>
+ </nav>
+</header>
+<main>
+ <div id="home" class="gallery" aria-label="Главный экран"></div>
+ <div class="section"><h2>Внутри лаунчера</h2><small>Нажми на экран, чтобы увеличить</small></div>
+ <div id="detail" class="gallery"></div>
+</main>
+<footer><span>Android 8.0 и новее · Снимки с эмулятора Android 15</span><a href="tiho-2.0.0-source.zip" download>Исходный код</a></footer>
+<dialog id="viewer" aria-label="Просмотр скриншота">
+ <button class="exit" aria-label="Закрыть">×</button>
+ <img alt="" id="full">
+ <div class="bar"><button id="prev" aria-label="Предыдущий снимок">←</button><p id="label" aria-live="polite"></p><button id="next" aria-label="Следующий снимок">→</button></div>
+</dialog>
+<script>
+const screens=[
+ ['01-home','Озеро'],['02-coast','Маяк'],['03-dunes','Дюны'],
+ ['04-menu','Меню главной'],['05-wallpapers','Выбор обоев'],['06-apps','Сетка приложений'],['07-list','Список'],
+ ['08-favorites','Избранное'],['09-selection','Выбор приложений'],['10-settings','Настройки'],['11-widgets','Виджеты'],
+ ['12-month','Календарь'],['13-picker','Добавить виджет'],['14-light','Светлая тема'],['15-settings-light','Оформление'],
+ ['16-widget-home','Виджет на главной'],['17-search','Поиск по названию'],['18-actions','Меню приложения'],['19-graphite','Графит']
+];
+let current=0;
+const get=id=>document.getElementById(id), dialog=get('viewer');
+const url=n=>'screenshots/'+screens[n][0]+'.png';
+function show(n){
+ current=(n+screens.length)%screens.length;
+ get('full').src=url(current);
+ get('full').alt=screens[current][1];
+ get('label').textContent=screens[current][1];
+ if(!dialog.open)dialog.showModal();
+}
+screens.forEach(([name,title],i)=>{
+ const figure=document.createElement('figure');
+ const anchor=document.createElement('a');
+ anchor.href=url(i);
+ const image=document.createElement('img');
+ image.alt=title;
+ image.src=url(i);
+ image.width=1080;
+ image.height=2340;
+ if(i>2)image.loading='lazy';
+ anchor.append(image);
+ const caption=document.createElement('figcaption');
+ const number=document.createElement('span');
+ number.textContent=name.slice(0,2);
+ caption.append(number,title);
+ anchor.addEventListener('click',event=>{
+   if(!dialog.showModal||event.ctrlKey||event.metaKey)return;
+   event.preventDefault();show(i);
+ });
+ figure.append(anchor,caption);
+ get(i<3?'home':'detail').append(figure);
+});
+get('prev').onclick=()=>show(current-1);
+get('next').onclick=()=>show(current+1);
+dialog.querySelector('.exit').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+dialog.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')show(current-1);
+ if(e.key==='ArrowRight')show(current+1);
+});
+let start=null;
+const photo=get('full');
+photo.addEventListener('touchstart',e=>{
+ start=e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+photo.addEventListener('touchend',e=>{
+ if(!start)return;
+ const dx=e.changedTouches[0].clientX-start.clientX;
+ const dy=e.changedTouches[0].clientY-start.clientY;
+ if(Math.abs(dx)>48&&Math.abs(dx)>1.4*Math.abs(dy))show(current+(dx<0?1:-1));
+ start=null;
+},{passive:true});
+photo.addEventListener('touchcancel',()=>{start=null},{passive:true});
+</script>
+</html>
