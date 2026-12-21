@@ -1,38 +1,37 @@
-# Проверка Тихо 1.2.0 — текстовый интерфейс
+# Tiho 1.2.0 Verification — Text Interface
 
-Дата: 8 декабря 2026. Пакет `app.tiho.launcher`, versionCode 3, min SDK 26, target SDK 36.
+Date: December 8, 2026. Package `app.tiho.launcher`, versionCode 3, min SDK 26, target SDK 36.
 
-## Изменения
+## Changes
 
-Монохромный интерфейс без иконок приложений, карточек, превью виджетов, цветовых палитр и графических переключателей. Навигация и действия текстовые, области нажатия от 48 dp. Обновлены главный экран, список приложений, настройки, редактирование избранного, виджеты, выбор виджета и приветствие. Размер текста и высота виджета меняются действиями «Меньше» и «Больше». Светлая, тёмная, системная и AMOLED-темы сохранены.
+A monochrome text-first interface without app icons, cards, widget previews, color palettes, or graphical switches. Navigation and actions are text labels with 48 dp+ touch targets. Updated the home screen, app list, settings, favorite editor, widgets, widget picker, and onboarding. Text size and widget height are adjusted with Smaller and Larger actions. Light, dark, system, and AMOLED themes remain available.
 
-Новые установки используют размер текста 28 sp и выключенную личную заметку. Явные настройки размера, заметки, языка и темы сохраняются. Старые поля палитры и иконок принимаются из резервных копий для совместимости, но не влияют на текстовый интерфейс. Привязки виджетов, избранное и псевдонимы не удаляются.
+Fresh installs default to 28 sp text size and a disabled personal note. Explicit preferences for size, note, language, and theme are preserved. Legacy palette and icon fields are still accepted from backups for compatibility without affecting the text UI. Widget bindings, favorites, and aliases are not deleted.
 
-## Сборка
+## Build
 
-- Release с R8 собран и подписан прежним локальным ключом. Проверены подписи v2/v3.
-- SHA-256 APK: `3a25e74423e3ad632a383450e24ff8a7e44447e42b3c876a30f02c22a409d376`.
-- 7 unit-тестов поиска: 0 ошибок и пропусков.
-- Lint release: 0 ошибок, 8 предупреждений (синхронное сохранение состояния, версии инструментов и Android, атрибуты манифеста/иконки).
-- Лог сборки: `artifacts/text-build.log`.
+- Release built with R8 and signed with the same local key. v2/v3 signatures verified.
+- APK SHA-256: `3a25e74423e3ad632a383450e24ff8a7e44447e42b3c876a30f02c22a409d376`.
+- 7 search unit tests: 0 failures and 0 skipped.
+- Lint release: 0 errors, 8 warnings (synchronous preference writes, tool/Android versions, manifest/icon attributes).
+- Build log: `artifacts/text-build.log`.
 
-## Проверки интерфейса
+## UI verification
 
-Проверки выполнялись на выделенном эмуляторе Android 15, 720×1280, 280 dpi.
+Run on a dedicated Android 15 emulator (720×1280, 280 dpi).
 
-- Обновление поверх версии 1.1 сохранило избранное, язык и действующий виджет Google Clock.
-- Текстовые настройки: выключение и включение часов, изменение и возврат размера текста, выбор светлой и тёмной темы.
-- Поиск с клавиатурой: результат остаётся видимым, нижняя навигация скрывается; системная кнопка «Назад» закрывает клавиатуру без потери результата и затем возвращает на главную.
+- Upgrading over 1.1 preserved favorites, language, and the active Google Clock widget.
+- Text settings: toggling the clock off/on, changing and restoring text size, switching light and dark themes.
+- Keyboard search: results remain visible while bottom navigation hides; Back dismisses the keyboard without losing results and then returns home.
+- Favorites: text actions to add, remove, and reorder; launching Camera by name and persisting favorites after process death.
+- Real Google Clock: resizing and restoring height via text actions; persisting the new size and launching the provider app on tap.
 
-- Избранное: текстовые действия добавления, удаления и изменения порядка; запуск Camera нажатием на название и сохранение избранного после завершения процесса.
-- Реальный Google Clock: изменение и возврат высоты текстовыми действиями; сохранение нового размера и запуск приложения-провайдера нажатием на циферблат.
+Logs: `artifacts/text-controls.log`, `artifacts/text-favorites.log`, `artifacts/text-capture.log`. All three scripts passed. Eight screenshots of the Russian UI were captured and reviewed: home and search in both themes, settings, favorite editor, widgets page, and widget picker. Files were saved alongside the APK in `~/inbox/tiho-text/`.
 
-Логи: `artifacts/text-controls.log`, `artifacts/text-favorites.log`, `artifacts/text-capture.log`. Все три сценария завершились успешно. Восемь реальных снимков русского интерфейса сохранены и просмотрены: главная и поиск в обеих темах, настройки, редактирование избранного, страница виджетов и выбор виджета. Файлы находятся в `~/inbox/tiho-text/` вместе с APK.
+A System UI ANR appeared during cold emulator boot. After selecting Wait, the system UI recovered and subsequent checks continued. No `AndroidRuntime` errors appeared in the crash buffer.
 
-При холодном запуске эмулятора появился ANR системного процесса System UI. После выбора Wait системный интерфейс восстановился; последующие проверки продолжены. Ошибок AndroidRuntime в crash-буфере на этом этапе нет.
+## Limitations
 
-## Ограничения
+Third-party widgets and Android system dialogs keep their own appearance. Google Clock is used as a real widget example; its clock face is not part of Tiho's theme.
 
-Сторонние виджеты и системные диалоги Android сохраняют собственное оформление. Google Clock используется как реальный пример виджета, его циферблат не является частью оформления Тихо.
-
-На физических телефонах и прошивках производителей версия 1.2 не проверялась. Проверки Android 8 и сценарии восстановления виджетов после уничтожения процесса из версии 1.1 не повторялись для этого изменения оформления. История: [версия 1.1](docs/VALIDATION-1.1.md), [версия 1.0](docs/VALIDATION-1.0.md).
+Version 1.2 was not tested on physical phones or OEM skins. Android 8 checks and process-death widget recovery scenarios from 1.1 were not re-run for this UI iteration. History: [version 1.1](VALIDATION-1.1.md), [version 1.0](VALIDATION-1.0.md).

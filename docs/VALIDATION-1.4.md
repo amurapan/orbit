@@ -1,33 +1,33 @@
-# Тихо 1.4.0 — сетка иконок и компактный док
+# Tiho 1.4.0 — Icon Grid and Compact Dock
 
-Дата: 8 декабря 2026. Пакет `app.tiho.launcher`, versionCode 5. Android 8.0+, target SDK 36.
+Date: December 8, 2026. Package `app.tiho.launcher`, versionCode 5. Android 8.0+, target SDK 36.
 
-## Что изменилось
+## What changed
 
-- Главная: сетка из четырёх колонок, подписи под иконками, часы и дата на полноэкранных градиентных обоях. Нет общей карточки избранного. Кнопка «Изменить» открывает управление порядком.
-- Адаптивные иконки используют форму со скруглёнными углами и исходные слои приложений. Значки рабочих профилей и закреплённых ярлыков сохраняются в системном виде.
-- Компактный стеклянный док: Домой, Виджеты, Поиск, Настройки. Действия имеют подписи для TalkBack и подсказки при удержании; постоянных текстовых подписей в доке нет.
-- Библиотека приложений тоже использует сетку. Удержание иконки открывает меню добавления на главную, переименования, скрытия и сведений о приложении.
-- Меню и диалоги открываются снизу. Настройки используют нейтральный фон, небольшие группы и зелёные переключатели.
-- Светлая, тёмная, системная и AMOLED-темы; параметры прозрачности и движения сохранены. В состоянии покоя нет непрерывной анимации.
-- Material Components удалён из зависимостей; используются Android Views и AndroidX AppCompat 1.7.1. Транзитивные Kotlin-библиотеки согласованы через BOM 1.8.22.
-- Старое значение размера текста переводится в размер подписи 11–18 sp; значение 28 соответствует 12 sp. При системном увеличении шрифта сетка использует три колонки. Избранное, имена и привязки виджетов сохраняются.
+- Home screen: four-column grid, labels below icons, clock and date over full-screen gradient wallpapers. No unified favorites card. The Edit button opens order management.
+- Adaptive icons use a rounded-square shape with original app layers. Work-profile badges and pinned shortcuts preserve their system appearance.
+- Compact glass dock: Home, Widgets, Search, Settings. Actions have TalkBack labels and long-press tooltips with no permanent text captions in the dock.
+- The app library also uses a grid. Long-pressing an icon opens a menu to add to home, rename, hide, or open app info.
+- Menus and dialogs open as bottom sheets. Settings uses a neutral background, compact groups, and green switches.
+- Light, dark, system, and AMOLED themes; transparency and motion toggles preserved. No continuous idle animations.
+- Removed Material Components from dependencies; uses Android Views and AndroidX AppCompat 1.7.1. Transitive Kotlin libraries are aligned via BOM 1.8.22.
+- Legacy text size maps to label sizes of 11–18 sp; stored value `28` corresponds to `12 sp`. With enlarged system font scaling, the grid switches to three columns. Favorites, aliases, and widget bindings are preserved.
 
-## Проверки
+## Verification
 
-- Release с R8 собран и подписан тем же локальным ключом обновлений.
-- SHA-256 APK: `ac850dd018c2f3282037a5e5a4cc6289112604396eb2103dcb8b5482c374f6af`. Размер: 709 931 байт.
-- 7 unit-тестов поиска: успешно.
-- Lint release: 0 ошибок, 9 предупреждений. Журнал сборки: `artifacts/ios-build-delivery.log`.
-- 31 Android-проверка состояния и жизненного цикла: успешно. Используется отдельное хранилище тестовых настроек.
-- Первый запуск инструментации достиг тайм-аута при Тихо в роли домашнего экрана. Повтор после временного выбора системного лаунчера завершился успешно; для UI-проверок Тихо снова назначен домашним экраном. Логи: `artifacts/ios-state-checks.log`, `artifacts/ios-state-retry.log`.
-- UI-сценарий `scripts/ios-smoke.py`: успешно. Проверены сохранение прежнего избранного, добавление и удаление через меню иконки, компоновка сеткой, поиск с клавиатурой и возвратом Back, переключатели прозрачности и движения, перестановка избранного, запуск приложения, изменение высоты и нажатие настоящего виджета Google Clock, сохранение избранного и виджета после перезапуска. Лог: `artifacts/ios-ui.log`.
-- На финальном APK проверены системный шрифт 200% (сетка в три колонки, настройки) и навигация в горизонтальной ориентации. Главная в горизонтальной ориентации прокручивается. Параметры эмулятора восстановлены. Сценарий и лог: `scripts/ios-layout.py`, `artifacts/ios-layout.log`.
-- `scripts/capture-ios.py` сохранил 10 снимков финального APK. `scripts/record-ios.py` записал реальные переходы, 720×1280, около 16 секунд, с временным включением системных анимаций. После записи прежний параметр восстановлен.
-- Финальный crash-буфер пуст, с момента загрузки эмулятора ANR не зарегистрированы. Логи: `artifacts/ios-final-crash.log`, `artifacts/ios-final-anr.txt`.
+- Release built with R8 and signed with the same local upgrade key.
+- APK SHA-256: `ac850dd018c2f3282037a5e5a4cc6289112604396eb2103dcb8b5482c374f6af`. Size: 709,931 bytes.
+- 7 search unit tests: passed.
+- Lint release: 0 errors, 9 warnings. Build log: `artifacts/ios-build-delivery.log`.
+- 31 Android state and lifecycle checks: passed. Uses isolated test preferences.
+- The first instrumentation run timed out while Tiho was set as the default home app. Re-running after temporarily switching to the system launcher succeeded; Tiho was restored as home for UI tests. Logs: `artifacts/ios-state-checks.log`, `artifacts/ios-state-retry.log`.
+- UI script `scripts/ios-smoke.py`: passed. Verified favorite preservation, adding/removing via icon menu, grid layout, keyboard search with Back handling, transparency and motion toggles, favorite reordering, app launch, resizing and tapping the real Google Clock widget, and persistence after restart. Log: `artifacts/ios-ui.log`.
+- On the final APK, checked 200% system font scale (three-column grid, settings) and landscape navigation. The home screen scrolls in landscape. Emulator settings were restored afterward. Script and log: `scripts/ios-layout.py`, `artifacts/ios-layout.log`.
+- `scripts/capture-ios.py` saved 10 screenshots of the final APK. `scripts/record-ios.py` recorded ~16 seconds of real transitions at 720×1280 with system animations temporarily enabled and restored afterward.
+- Final crash buffer is empty and no ANRs occurred after emulator boot. Logs: `artifacts/ios-final-crash.log`, `artifacts/ios-final-anr.txt`.
 
-## Границы проверки
+## Verification boundaries
 
-Используется выделенный эмулятор Android 15, 720×1280, 280 dpi. На физических телефонах и прошивках производителей этот дизайн отдельно не проверялся. Системные экраны Android и содержимое сторонних виджетов сохраняют оформление своих поставщиков. В демонстрации используется настоящий виджет Google Clock. Запись эмулятора не является замером частоты кадров на телефоне.
+Run on a dedicated Android 15 emulator (720×1280, 280 dpi). This design was not tested separately on physical phones or OEM skins. Android system screens and third-party widget content keep their providers' styling. The demo uses a real Google Clock widget. Emulator video does not measure phone frame rate.
 
-История: [1.3](docs/VALIDATION-1.3.md), [1.2](docs/VALIDATION-1.2.md), [1.1](docs/VALIDATION-1.1.md), [1.0](docs/VALIDATION-1.0.md).
+History: [1.3](VALIDATION-1.3.md), [1.2](VALIDATION-1.2.md), [1.1](VALIDATION-1.1.md), [1.0](VALIDATION-1.0.md).

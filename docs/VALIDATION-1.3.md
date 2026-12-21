@@ -1,45 +1,45 @@
-# Тихо 1.3.0 — стеклянное оформление
+# Tiho 1.3.0 — Glass Interface
 
-Дата: 8 декабря 2026. Пакет `app.tiho.launcher`, versionCode 4, min SDK 26, target SDK 36.
+Date: December 8, 2026. Package `app.tiho.launcher`, versionCode 4, min SDK 26, target SDK 36.
 
-## Изменения
+## Changes
 
-- Оригинальный процедурный фон в перламутровой светлой и графитовой тёмной темах. Системная и AMOLED-темы сохранены.
-- Стеклянные панели с размытой подложкой, тонкой светлой кромкой и мягкой тенью; иконки приложений; единая панель избранного; плавающая нижняя навигация.
-- Нативная анимация нажатий, появления экранов и перемещения выделения между вкладками. Высота нижней панели учитывает системный масштаб шрифта. Нет непрерывной анимации в покое.
-- Настройки прозрачности и движения; отключение системных анимаций учитывается. Размывается кэш встроенного фона, содержимое и текст остаются чёткими.
-- Обновлены поиск, настройки, виджеты, выбор виджета, редактирование избранного, приветствие и значок приложения. Иконки интерфейса нарисованы в проекте.
-- Шкала старого размера списка переведена в более плотную типографику названий: сохранённое значение 28 соответствует 20 sp в новом интерфейсе. Избранное, псевдонимы и привязки виджетов сохраняются.
-- Резервные копии содержат параметры прозрачности и движения; старые копии без этих полей корректно восстанавливаются. Некорректные новые поля не вызывают частичного импорта.
+- Original procedural background in pearlescent light and graphite dark themes. System and AMOLED themes remain available.
+- Glass panels with blurred backdrops, thin light borders, and soft shadows; app icons; unified favorites panel; floating bottom navigation.
+- Native press, screen-transition, and tab-selection animations. Bottom bar height respects system font scaling. No continuous idle animations.
+- Transparency and motion toggles; system disabled-animation settings are respected. Only the cached built-in backdrop is blurred while content and text stay sharp.
+- Updated search, settings, widgets, widget picker, favorite editor, onboarding, and app icon. UI icons are drawn in project code.
+- Mapped the legacy list size scale onto denser label typography: stored value `28` corresponds to `20 sp` in the new UI. Favorites, aliases, and widget bindings are preserved.
+- Backups include transparency and motion settings; older backups without those fields restore cleanly. Invalid new fields do not trigger partial imports.
 
-При первом прогоне найдена ошибка позднего обновления списка после уничтожения Activity (`RejectedExecutionException`). Добавлены проверки жизненного цикла перед постановкой задачи, включая результаты внешних Activity; регрессия проверяется в Android-инструментации.
+The first run uncovered a late list refresh after Activity destruction (`RejectedExecutionException`). Lifecycle guards were added before dispatching background work, including external Activity results; the regression is covered in Android instrumentation.
 
-## Сборка и автоматические проверки
+## Build and automated checks
 
-- Release с R8 собран и подписан прежним ключом. Подпись v2/v3 проверена.
-- SHA-256 APK: `f67d053ca39f6b51cbffdc730a397fa3f1f916369cd9e56d0accbe9f0209eb08`.
-- 7 unit-тестов поиска: 0 ошибок и пропусков.
-- 31 проверка состояния и жизненного цикла на Android 15: успешно. Используется отдельное хранилище настроек; рабочие избранное и виджеты не очищаются. Для инструментации использован debug APK с тем же исходным кодом; затем установлен финальный release.
-- Lint release: 0 ошибок, 9 предупреждений. Новый `GlassDock` создаётся программно и не имеет XML-конструктора; остальные предупреждения касаются синхронного сохранения, версий инструментов/Android и атрибутов ресурсов.
+- Release built with R8 and signed with the same key. v2/v3 signatures verified.
+- APK SHA-256: `f67d053ca39f6b51cbffdc730a397fa3f1f916369cd9e56d0accbe9f0209eb08`.
+- 7 search unit tests: 0 failures and 0 skipped.
+- 31 state and lifecycle checks on Android 15: passed. Uses isolated preferences so real favorites and widgets are untouched. Instrumentation ran on a debug APK built from the same source, followed by installing the final release APK.
+- Lint release: 0 errors, 9 warnings. The new `GlassDock` is created programmatically without an XML constructor; other warnings cover synchronous writes, tool/Android versions, and resource attributes.
 
-Логи: `artifacts/glass-build.log`, `artifacts/glass-state-checks.log`.
+Logs: `artifacts/glass-build.log`, `artifacts/glass-state-checks.log`.
 
-## Проверка интерфейса
+## UI verification
 
-Сценарий финального release: `scripts/glass-smoke.py`, запись нативных переходов: `scripts/record-glass.py`. Снимки и видео записываются с настоящего приложения на выделенном эмуляторе Android 15 (720×1280, 280 dpi).
+Final release script: `scripts/glass-smoke.py`; native transition recording: `scripts/record-glass.py`. Screenshots and video were captured from the real app on a dedicated Android 15 emulator (720×1280, 280 dpi).
 
-Пройдены: сохранение избранного при обновлении, прозрачность и движение в настройках, поиск с клавиатурой и возвратом Back, закрепление и удаление приложения из избранного, изменение порядка, запуск приложения, изменение высоты настоящего виджета Google Clock и открытие его провайдера по нажатию, выбор виджета, светлая/тёмная темы, работа при системном отключении анимаций, сохранение избранного и привязки виджета после остановки и повторного запуска процесса. Первый прогон прерван остановкой эмулятора; оставшаяся часть успешно завершена после перезапуска. Логи: `artifacts/glass-ui-before-emulator-stop.log`, `artifacts/glass-ui-resumed.log`.
+Passed: preserving favorites on upgrade, transparency and motion toggles, keyboard search with Back handling, pinning/unpinning favorites, reordering, launching an app, resizing the real Google Clock widget and opening its provider on tap, widget picker, light/dark themes, disabled system animations, and persistence of favorites and widget bindings after process stop/restart. The first run was interrupted by an emulator stop; the remaining steps finished after restarting. Logs: `artifacts/glass-ui-before-emulator-stop.log`, `artifacts/glass-ui-resumed.log`.
 
-При системном масштабе шрифта 200% доступны навигация, поиск и настройки; в горизонтальной ориентации работают навигация и список приложений. Параметры эмулятора восстановлены после проверки. Сценарий: `scripts/glass-layout.py`, лог: `artifacts/glass-layout.log`.
+At 200% system font scale, navigation, search, and settings remain usable; in landscape orientation, navigation and the app list work properly. Emulator settings were restored afterward. Script: `scripts/glass-layout.py`, log: `artifacts/glass-layout.log`.
 
-Сохранены 9 снимков экрана и видео реальных переходов в тёмной теме, 720×1280, около 16 секунд. Для записи системный масштаб анимаций временно установлен в 1, затем восстановлен. После загрузки системы и повторного запуска финального APK весь оставшийся сценарий завершился без новых ANR; crash-буфер пуст. Журналы: `artifacts/glass-final-crash.log`, `artifacts/glass-final-anr.txt`.
+Saved 9 screenshots and an ~16-second dark-theme transition video at 720×1280. System animation scale was temporarily set to 1 during recording and then restored. After boot and relaunching the final APK, the remaining script completed with no new ANRs and an empty crash buffer. Logs: `artifacts/glass-final-crash.log`, `artifacts/glass-final-anr.txt`.
 
-## Границы проверки
+## Verification boundaries
 
-Оформление и интерактивность сторонних виджетов задаются их провайдерами. В демонстрации используется настоящий виджет Google Clock.
+Third-party widget styling and interactivity are controlled by their providers. A real Google Clock widget was used in the demo.
 
-Физические телефоны, прошивки производителей и новая визуальная реализация на Android 8 отдельно не проверялись. Во время работы были нехватка памяти на хосте и прерывания эмулятора. При холодной загрузке Android 15 зарегистрирован ANR лаунчера одновременно с ANR System UI, Google Play Services и клавиатуры. В дампе поток лаунчера ожидал системный HardwareRenderer; CPU pressure эмулятора составлял 86,8%. Это указывает на перегрузку тестовой среды, но не заменяет проверку запуска на физических телефонах. Дамп сохранён в `artifacts/glass-anr-detail.txt`. Последующие UI-проверки выполнялись после загрузки системы. Запись эмулятора не является измерением плавности на физическом устройстве.
+Physical phones, OEM skins, and the new visual design on Android 8 were not tested separately. The host encountered memory pressure and emulator interruptions during testing. On cold Android 15 boot, a launcher ANR occurred simultaneously with ANRs in System UI, Google Play Services, and the keyboard. The dump showed the launcher thread waiting on system `HardwareRenderer` with 86.8% emulator CPU pressure. This indicates host/emulator overload, though it does not replace startup testing on physical hardware. Dump saved to `artifacts/glass-anr-detail.txt`. Subsequent UI runs occurred after full boot. Emulator video does not measure smoothness on a physical device.
 
-Композиционный референс: [Android — Launcher, Carlos Costa](https://dribbble.com/shots/26325315-Android-Launcher). Его изображения и код не включены в приложение.
+Compositional reference: [Android — Launcher, Carlos Costa](https://dribbble.com/shots/26325315-Android-Launcher). None of its images or code are included in the app.
 
-История: [1.2](docs/VALIDATION-1.2.md), [1.1](docs/VALIDATION-1.1.md), [1.0](docs/VALIDATION-1.0.md).
+History: [1.2](VALIDATION-1.2.md), [1.1](VALIDATION-1.1.md), [1.0](VALIDATION-1.0.md).

@@ -1,5 +1,5 @@
-# Домашний экран
+# Home Screen
 
-Орбита. В центре управления находится объёмная планета. Шесть направлений связывают её с приложениями. Касание планеты вызывает поиск, движение от неё показывает цель, отпускание запускает приложение. Возврат в центр отменяет выбор. Все цели можно нажимать напрямую. Яркий участок кольца и имя приложения над ним дублируют отклик под пальцем.
+Orbit. A 3D planet sits at the center of the control surface, linked to apps along six radial directions. Tapping the planet opens search, dragging outward highlights the target, and releasing launches the app. Returning to the center cancels the selection. All targets can also be tapped directly. A highlighted ring segment and the app name above it mirror finger feedback.
 
-Экран оставляет видимыми время, дату, переходы к библиотеке и виджетам. Меню вызывается кнопкой и удержанием фона. Карточки установленных виджетов получают свои события Android. Проверка проводится на установленных APK с настоящим списком приложений.
+The screen keeps time, date, and entry points to the library and widgets visible. The menu opens via its button or by long-pressing the background. Pinned widget cards receive their native Android events. Verification is performed on installed APKs with a real app list.

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Тихо · Горизонт</title>
+<title>Tiho · Horizon</title>
 <style>
 @font-face{font-family:Onest;src:url(assets/onest.ttf) format('truetype');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
@@ -71,31 +71,31 @@ figcaption{font-size:13px;gap:6px}
 <header>
  <div class="brand">
   <svg viewBox="0 0 58 50" aria-hidden="true"><path d="M7 24a22 22 0 0 1 44 0" fill="#ffb478"/><path d="M3 33h52M13 43h21m10 0h1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-  <h1>Тихо</h1><small>Горизонт · 2.0</small>
+  <h1>Tiho</h1><small>Horizon · 2.0</small>
  </div>
  <nav class="actions">
- <a href="tiho-horizon-tour.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg>Видео</a>
- <a class="download" href="tiho-2.0.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Скачать APK</a>
+ <a href="tiho-horizon-tour.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg>Video</a>
+ <a class="download" href="tiho-2.0.0.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Download APK</a>
  </nav>
 </header>
 <main>
- <div id="home" class="gallery" aria-label="Главный экран"></div>
- <div class="section"><h2>Внутри лаунчера</h2><small>Нажми на экран, чтобы увеличить</small></div>
+ <div id="home" class="gallery" aria-label="Home screen"></div>
+ <div class="section"><h2>Inside the launcher</h2><small>Click a screen to enlarge</small></div>
  <div id="detail" class="gallery"></div>
 </main>
-<footer><span>Android 8.0 и новее · Снимки с эмулятора Android 15</span><a href="tiho-2.0.0-source.zip" download>Исходный код</a></footer>
-<dialog id="viewer" aria-label="Просмотр скриншота">
- <button class="exit" aria-label="Закрыть">×</button>
+<footer><span>Android 8.0 and newer · Captured on an Android 15 emulator</span><a href="tiho-2.0.0-source.zip" download>Source code</a></footer>
+<dialog id="viewer" aria-label="Screenshot viewer">
+ <button class="exit" aria-label="Close">×</button>
  <img alt="" id="full">
- <div class="bar"><button id="prev" aria-label="Предыдущий снимок">←</button><p id="label" aria-live="polite"></p><button id="next" aria-label="Следующий снимок">→</button></div>
+ <div class="bar"><button id="prev" aria-label="Previous screenshot">←</button><p id="label" aria-live="polite"></p><button id="next" aria-label="Next screenshot">→</button></div>
 </dialog>
 <script>
 const screens=[
- ['01-home','Озеро'],['02-coast','Маяк'],['03-dunes','Дюны'],
- ['04-menu','Меню главной'],['05-wallpapers','Выбор обоев'],['06-apps','Сетка приложений'],['07-list','Список'],
- ['08-favorites','Избранное'],['09-selection','Выбор приложений'],['10-settings','Настройки'],['11-widgets','Виджеты'],
- ['12-month','Календарь'],['13-picker','Добавить виджет'],['14-light','Светлая тема'],['15-settings-light','Оформление'],
- ['16-widget-home','Виджет на главной'],['17-search','Поиск по названию'],['18-actions','Меню приложения'],['19-graphite','Графит']
+ ['01-home','Lake'],['02-coast','Lighthouse'],['03-dunes','Dunes'],
+ ['04-menu','Home menu'],['05-wallpapers','Wallpaper picker'],['06-apps','App grid'],['07-list','List'],
+ ['08-favorites','Favorites'],['09-selection','App selection'],['10-settings','Settings'],['11-widgets','Widgets'],
+ ['12-month','Calendar'],['13-picker','Add widget'],['14-light','Light theme'],['15-settings-light','Appearance'],
+ ['16-widget-home','Widget on home'],['17-search','Name search'],['18-actions','App menu'],['19-graphite','Graphite']
 ];
 let current=0;
 const get=id=>document.getElementById(id), dialog=get('viewer');

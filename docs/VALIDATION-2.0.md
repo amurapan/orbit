@@ -1,49 +1,49 @@
-# Тихо 2.0.0 · Проверка «Горизонта»
+# Tiho 2.0.0 · Horizon Verification
 
-Пакет `app.tiho.launcher`, код версии 6. Минимальный API 26, целевой API 36. Интерфейс проверялся на эмуляторах Android 8.0 и Android 15. На физическом телефоне эту версию пока не проверяли.
+Package `app.tiho.launcher`, version code 6. Min API 26, target API 36. The UI was tested on Android 8.0 and Android 15 emulators. This version has not yet been tested on a physical phone.
 
-## Сборка и обновление
+## Build and upgrade
 
-- На JDK 17 выполнены `:app:assembleRelease`, `:app:assembleDebug`, `:app:assembleDebugAndroidTest`, `:app:testDebugUnitTest` и `:app:lintRelease`. В выпускном APK включены R8 и удаление лишних ресурсов.
-- Проверены выравнивание APK и подписи v2 и v3. SHA-256 сертификата совпадает с версией 1.4.0. Контрольная сумма самого файла находится в `SHA256SUMS` рядом с APK.
-- На Android 15 обновление поверх 1.4.0 выполнялось без очистки данных. Сохранились прежний порядок пяти приложений, русский язык и ранее привязанные аналоговые часы Google. Подпись тестовых сборок на этом эмуляторе соответствовала выпускной. Контрольная сумма установленного APK совпала с файлом из комплекта.
-- Android Lint завершился с 0 ошибок и 9 предупреждениями. Четыре относятся к синхронной записи настроек при изменении привязок виджетов и восстановлении данных. Остальные касаются целевого SDK, версий Gradle и Kotlin BOM, атрибута возврата Android 13 и монохромной иконки. Для Android 13 и новее эта иконка задана в отдельном ресурсе `mipmap-anydpi-v33`.
+- On JDK 17, `:app:assembleRelease`, `:app:assembleDebug`, `:app:assembleDebugAndroidTest`, `:app:testDebugUnitTest`, and `:app:lintRelease` succeeded. The release APK enables R8 and resource shrinking.
+- Verified APK alignment and v2/v3 signatures. Certificate SHA-256 matches version 1.4.0. The APK checksum is stored in `SHA256SUMS` next to the APK.
+- On Android 15, upgrading over 1.4.0 ran without clearing data. The five-app order, Russian locale, and previously bound Google analog clock widget were preserved. Test build signing matched the release key. The installed APK checksum matched the packaged file.
+- Android Lint finished with 0 errors and 9 warnings. Four cover synchronous preference writes during widget binding updates and restore. The others concern target SDK, Gradle/Kotlin BOM versions, the Android 13 back attribute, and the monochrome icon. On Android 13+, the monochrome icon is defined in a separate `mipmap-anydpi-v33` resource.
 
-Отпечаток сертификата SHA-256
+Certificate SHA-256 fingerprint:
 
-```
+```text
 5b2fc871bec0ce5abadd88a85f5d1199e9bedb691f1b89dd7c6335678a4706f2
 ```
 
-## Основной лаунчер
+## Default launcher
 
-Во время смены тестовых сборок после одного из перезапусков эмулятора домашним экраном снова стал Pixel Launcher. В «Тихо» открыто меню главной → «Сделать основным». Выбор подтверждён в системном диалоге Android. Сценарий `horizon-default.py` прошёл до и после полной перезагрузки эмулятора. В обоих случаях Android выбрал `app.tiho.launcher/.MainActivity` для HOME, из системных настроек кнопка «Домой» открыла «Тихо», а предложение выбрать основной лаунчер исчезло.
+After an emulator restart between test builds, Pixel Launcher temporarily became the default home app. From Tiho's home menu → "Set as default", the choice was confirmed in Android's system dialog. `horizon-default.py` passed both before and after a full emulator reboot. In both cases Android resolved `app.tiho.launcher/.MainActivity` for `HOME`, pressing Home from system settings opened Tiho, and the default-launcher prompt disappeared.
 
-## Автоматические проверки
+## Automated checks
 
-- 11 тестов поиска JUnit. Проверены приоритет точного совпадения, начало слова, исходное имя после переименования, диакритика, кириллица, транслитерация и раскладка.
-- Все 64 проверки `StateChecks` прошли на отладочных сборках для Android 8.0 и Android 15. Использовались отдельные настройки, реальные Android JSON и SharedPreferences. Проверены начальный подбор приложений, намеренно пустое избранное, порядок, исключения для рабочего профиля на тестовых данных, восстановление старых копий, отказ от повреждённого файла без частичной записи, привязки виджетов, EXIF-поворот фотографии и запоздалое обновление после пересоздания экрана. Отдельный тест измеряет русские подписи в ячейках шириной от 58 до 73 dp и проверяет, что они помещаются без обрезки на общей базовой линии.
-- На чистом Android 8.0 первое открытие подобрало Phone, Messaging, Gallery, Camera и Calendar. На Android 15 с Google APIs появились Phone, Messages, Chrome, Photos и Camera. Приложения для нового рабочего стола подбираются из доступных пакетов. После ручного выбора автонабор его не заменяет.
+- 11 JUnit search tests: verified exact match priority, word prefix, original name after rename, diacritics, Cyrillic, transliteration, and keyboard layout mapping.
+- All 64 `StateChecks` assertions passed on debug builds for Android 8.0 and Android 15 using isolated preferences, real Android JSON, and `SharedPreferences`. Covered initial app seeding, intentionally empty favorites, ordering, work-profile exclusions on test data, restoring legacy backups, rejecting corrupted files without partial writes, widget bindings, EXIF photo rotation, and late refresh after Activity recreation. A separate test measures Russian labels inside 58–73 dp cells and checks that they fit without clipping on a shared baseline.
+- On clean Android 8.0, first launch picked Phone, Messaging, Gallery, Camera, and Calendar. On Android 15 with Google APIs, it picked Phone, Messages, Chrome, Photos, and Camera. Initial picks are chosen from installed packages and never override manual selection.
 
-## Интерфейс выпускной сборки
+## Release build UI
 
-Проверки выполнялись по ходу выпуска 2.0.0. После общих сценариев менялась вёрстка подписей на главной. Для неё добавлены инструментальные тесты, проверки на разных ширинах и просмотр снимков с экрана.
+Checks ran throughout the 2.0.0 cycle. After the general suites, home label layout changed; instrumented tests, multi-width checks, and screenshot reviews were added for it.
 
-| Сценарий | Проверено |
+| Script | Verified |
 | --- | --- |
-| `horizon-fresh.py` | Чистая установка, отсутствие обязательной настройки, сетка и список, календарь без сторонних виджетов, выбор виджетов, смена обоев, языков и тем |
-| `horizon-actions.py` | Открытие будильников и календаря, сортировка перетаскиванием, переименование, поиск по исходному имени, скрытие и возврат Gmail |
-| `horizon-smoke.py` | Жесты, клавиатура, поиск, запуск камеры, смена вида библиотеки, календарь, множественный выбор, сохранение порядка после перезапуска, отмена смены обоев и параметры оформления |
-| `horizon-widgets.py` | Настройка и отмена, нажатия в виджете, изменение высоты, повторная настройка, перенос, удаление, прокрутка списка внутри виджета, запросы закрепления от другой программы |
-| `horizon-files.py` | Выбор файла системным диалогом, предпросмотр и отмена, сохранение фона после удаления тестового оригинала и перезапуска, экспорт и восстановление JSON, сохранение привязки часов |
-| `horizon-names.py` | Пять приложений с русскими названиями на ширинах 320, 340, 360, 390 и 411 dp |
-| `horizon-layout.py` | Экраны 720 × 1280 при 340 dpi, 1280 × 720 при 280 dpi, 720 × 1500 при 280 dpi со шрифтом 155% и 1080 × 2340 при 420 dpi |
+| `horizon-fresh.py` | Clean install, no mandatory onboarding, grid and list, calendar without external widgets, widget picker, wallpaper/language/theme switching |
+| `horizon-actions.py` | Opening alarms and calendar, drag reordering, rename, search by original name, hiding and restoring Gmail |
+| `horizon-smoke.py` | Gestures, keyboard, search, camera launch, switching library view, calendar, multi-select, order persistence after restart, canceling wallpaper change, and appearance settings |
+| `horizon-widgets.py` | Configuration and cancellation, widget clicks, resizing, reconfiguring, moving, removal, inner widget list scrolling, external pin requests |
+| `horizon-files.py` | System file picker, preview and cancel, background persistence after deleting the test original and restarting, JSON export/restore, preserving clock binding |
+| `horizon-names.py` | Five apps with Russian names at widths of 320, 340, 360, 390, and 411 dp |
+| `horizon-layout.py` | 720×1280 at 340 dpi, 1280×720 at 280 dpi, 720×1500 at 280 dpi with 155% font scale, and 1080×2340 at 420 dpi |
 
-При увеличении системного шрифта до 155% пять приложений распределяются по двум рядам. Отдельно проверены границы элементов и отсутствие наложения кнопок поиска и виджетов на избранное.
+At 155% system font scale, the five apps wrap into two rows. Element bounds and absence of overlap between search/widget buttons and favorites were checked separately.
 
-## Как повторить
+## How to reproduce
 
-Команды сборки приведены в [README.md](README.md). Для инструментальной проверки используйте отдельный эмулятор с системным лаунчером по умолчанию и отладочными APK одного проекта. Для теста типографики оставьте системный шрифт на 100% и стандартные подписи Тихо. Выпускная и обычная отладочная подписи различаются.
+Build commands are listed in [README.md](../README.md). For instrumentation tests, use a dedicated emulator with the system launcher as default and debug APKs built together. Leave system font scale at 100% and default Tiho label sizes for the typography test. Release and debug signing keys differ.
 
 ```bash
 ./gradlew "-Dorg.gradle.java.home=$JAVA_HOME" :app:assembleDebug :app:assembleDebugAndroidTest :widget-fixture:assembleDebug
@@ -53,9 +53,9 @@ adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am instrument -w app.tiho.launcher.test/app.tiho.launcher.StateChecks
 ```
 
-Для сценариев интерфейса нужен отдельный AVD с именем, начинающимся с `Tiho_`. Скрипты используют Python 3, ADB и UI Automator. Они изменяют тестовое избранное, параметры оформления и виджеты. Сценарий раскладки временно меняет размер экрана, плотность и масштаб шрифта и восстанавливает их при выходе. Скриншоты и дампы иерархии сохраняются в `artifacts/`.
+UI scripts require a dedicated AVD whose name starts with `Tiho_`. The scripts use Python 3, ADB, and UI Automator. They modify test favorites, appearance preferences, and widgets. The layout script temporarily changes display size, density, and font scale and restores them on exit. Screenshots and hierarchy dumps are saved in `artifacts/`.
 
-Для `python3 scripts/horizon-fresh.py` нужен чистый экземпляр с английским языком системы. Для `horizon-names.py` нужна чистая установка на Google APIs с русским системным языком и стандартным масштабом шрифта. Для остальных сценариев подготовлена отдельная конфигурация Android 15 с английским языком системы, русским интерфейсом Тихо, тёмным меню, системными приложениями Google и Тихо в роли главного экрана. В избранном находятся Calendar, Camera, Clock, Contacts, Chrome. На странице виджетов оставлены часы Analog от Google Clock. Для проверки стороннего поставщика требуется тестовый APK `widget-fixture/build/outputs/apk/debug/widget-fixture-debug.apk`. В основной APK он не входит.
+`python3 scripts/horizon-fresh.py` expects a clean English-locale instance. `horizon-names.py` expects a clean Google APIs install with Russian system locale and default font scale. Other scripts expect a dedicated Android 15 setup with English system locale, Russian Tiho UI, dark menus, Google system apps, and Tiho set as home. Favorites hold Calendar, Camera, Clock, Contacts, and Chrome, with Google Clock's Analog widget on the widgets page. Third-party provider checks require `widget-fixture/build/outputs/apk/debug/widget-fixture-debug.apk`, which is excluded from the main APK.
 
 ```bash
 python3 scripts/horizon-default.py
@@ -66,10 +66,10 @@ python3 scripts/horizon-files.py
 python3 scripts/horizon-layout.py
 ```
 
-## Скриншоты и видео
+## Screenshots and video
 
-Все 19 снимков сделаны командой Android `screencap` на отдельном русскоязычном эмуляторе Android 15 с разрешением 1080 × 2340. Для страниц с виджетами через стандартный диалог Android добавлены «Время использования» и «Секундомер». Исходные PNG доступны в каталоге `screenshots/`. Видеозапись сделана командой Android `screenrecord` с включёнными анимациями. Для совместимости с видеоплеерами запись преобразована в H.264 с частотой 30 кадров в секунду, последний экран задержан на 1,5 секунды. Длительность 28 секунд, разрешение 720 × 1560. Все 840 кадров декодированы без ошибок. `index.html` открывает галерею без сервера и интернета. В Chromium проверены все 19 снимков, увеличение, переключение клавишами и возврат с первого кадра на последний на семи ширинах от 320 до 1180 пикселей.
+All 19 screenshots were captured with Android `screencap` on a dedicated Russian-locale Android 15 emulator at 1080×2340. Screen Time and Stopwatch widgets were added through Android's standard dialog for widget pages. Raw PNGs are stored in `screenshots/`. Video was captured with Android `screenrecord` with animations enabled, converted to H.264 at 30 fps with the final frame held for 1.5 seconds (28 s duration, 720×1560). All 840 frames decoded cleanly. `index.html` opens the gallery offline without a server. In Chromium, all 19 screenshots, zoom, keyboard navigation, and wrap-around were checked across seven widths from 320 to 1180 px.
 
-## Границы проверки
+## Verification boundaries
 
-Рабочий профиль с администратором, особенности оболочек разных производителей, реальные разрешения на фирменных прошивках, большой набор сторонних виджетов и расход батареи на физическом устройстве не проверялись. При переносе на другой телефон Android может заново попросить разрешение на размещение виджетов. Файл настроек не содержит личной фотографии или системных ID виджетов.
+Managed work profiles, OEM skins, vendor-specific permissions, large sets of third-party widgets, and battery usage on physical hardware were not tested. Moving to another phone may cause Android to re-prompt for widget permissions. Backup JSON excludes personal photos and system widget IDs.

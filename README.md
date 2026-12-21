@@ -1,101 +1,103 @@
 <div align="center">
 
-<img src="docs/screenshots/icon.svg" width="96" height="96" alt="Иконка Тихо" />
+<img src="docs/screenshots/icon.svg" width="96" height="96" alt="Tiho icon" />
 
-# Тихо 3.0 · Орбита
+# Tiho 3.0 · Orbit
 
-**Независимый Android-лаунчер на Java с планетой в центре и радиальным запуском приложений.**
+**An independent Java Android launcher with a planet at the center and radial app launching.**
 
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-0D1528?style=flat-square&logo=android&logoColor=FF9B55)](app/build.gradle)
 [![API 26–36](https://img.shields.io/badge/API-26%E2%80%9336-0D1528?style=flat-square)](app/build.gradle)
 [![Java 17](https://img.shields.io/badge/Java-17-0D1528?style=flat-square&logo=openjdk&logoColor=white)](app/build.gradle)
-[![Offline](https://img.shields.io/badge/Интернет-не%20требуется-0D1528?style=flat-square)](app/src/main/AndroidManifest.xml)
+[![Offline](https://img.shields.io/badge/Internet-not%20required-0D1528?style=flat-square)](app/src/main/AndroidManifest.xml)
 [![Android checks](https://github.com/amurapan/tiho-launcher/actions/workflows/android.yml/badge.svg)](https://github.com/amurapan/tiho-launcher/actions/workflows/android.yml)
 
-[Скриншоты](#скриншоты) · [Возможности](#возможности) · [Управление](#управление) · [Установка](#установка) · [Сборка](#сборка-из-исходников) · [Архитектура](#архитектура) · [Проверки](#проверки)
+[Screenshots](#screenshots) · [Features](#features) · [Controls](#controls) · [Installation](#installation) · [Build](#build-from-source) · [Architecture](#architecture) · [Verification](#verification)
 
 <br />
 
-<img src="docs/screenshots/showcase.webp" width="100%" alt="Тихо 3.0 Орбита — превью экранов" />
+<img src="docs/screenshots/showcase.webp" width="100%" alt="Tiho 3.0 Orbit — screen preview" />
 
 </div>
 
 ---
 
-Главный экран **Тихо** построен вокруг объёмной планеты и шести радиальных направлений к избранным приложениям. Коснитесь планеты и проведите палец к нужному значку, чтобы открыть приложение одним движением — или просто нажмите на значок. Возврат к центру отменяет запуск.
+The **Tiho** home screen is built around a 3D planet and six radial directions leading to your favorite apps. Touch the planet and drag toward an icon to launch an app in one motion — or simply tap the icon directly. Returning to the center cancels the launch.
 
-При первом запуске Тихо аккуратно подбирает знакомые приложения из установленных на устройстве; все позиции на орбите остаются под вашим контролем и не перетасовываются по статистике запусков.
+On first launch, Tiho picks familiar apps from those installed on your device. Every orbit slot stays under your control and is never reshuffled by launch statistics.
 
-## Скриншоты
+## Screenshots
 
-### Главный экран, сцены и жест запуска
+> Captured on an Android 15 emulator with the Russian locale. The app fully supports both English and Russian interfaces.
 
-| Янтарь | Прилив | Пион |
+### Home screen, scenes, and launch gesture
+
+| Amber | Tide | Rose |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home-amber.webp" width="230" alt="Космическая сцена Янтарь" /> | <img src="docs/screenshots/home-tide.webp" width="230" alt="Космическая сцена Прилив" /> | <img src="docs/screenshots/home-rose.webp" width="230" alt="Космическая сцена Пион" /> |
+| <img src="docs/screenshots/home-amber.webp" width="230" alt="Amber cosmic scene" /> | <img src="docs/screenshots/home-tide.webp" width="230" alt="Tide cosmic scene" /> | <img src="docs/screenshots/home-rose.webp" width="230" alt="Rose cosmic scene" /> |
 
-| Дюны | Графит (AMOLED) | Жест запуска |
+| Dunes | Graphite (AMOLED) | Launch gesture |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home-dunes.webp" width="230" alt="Пейзаж Дюны" /> | <img src="docs/screenshots/home-graphite.webp" width="230" alt="Однотонная тема Графит" /> | <img src="docs/screenshots/gesture-aim.webp" width="230" alt="Выбор приложения жестом с орбиты" /> |
+| <img src="docs/screenshots/home-dunes.webp" width="230" alt="Dunes landscape" /> | <img src="docs/screenshots/home-graphite.webp" width="230" alt="Graphite solid theme" /> | <img src="docs/screenshots/gesture-aim.webp" width="230" alt="Selecting an app with the orbit drag gesture" /> |
 
-### Экраны интерфейса
+### Interface screens
 
-| Выбор обоев | Настройка орбиты | Библиотека приложений | Виджеты и календарь |
+| Wallpaper picker | Orbit favorites | App library | Widgets & calendar |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/wallpapers.webp" width="175" alt="Выбор обоев и сцен" /> | <img src="docs/screenshots/favorites.webp" width="175" alt="Настройка позиций избранного на орбите" /> | <img src="docs/screenshots/library.webp" width="175" alt="Библиотека приложений со списком и буквенным указателем" /> | <img src="docs/screenshots/widgets.webp" width="175" alt="Страница виджетов с календарём" /> |
+| <img src="docs/screenshots/wallpapers.webp" width="175" alt="Wallpaper and scene picker" /> | <img src="docs/screenshots/favorites.webp" width="175" alt="Customizing favorite slots on the orbit" /> | <img src="docs/screenshots/library.webp" width="175" alt="App library with list view and letter rail" /> | <img src="docs/screenshots/widgets.webp" width="175" alt="Widgets page with calendar" /> |
 
-## Возможности
+## Features
 
-- **Радиальная орбита.** Шесть фиксированных слотов вокруг планеты; если избранных больше шести, под орбитой появляется переключатель страниц («Орбита 1», «Орбита 2» и т. д.).
-- **Космические сцены и пейзажи.** Три сцены с соответствующими планетами («Янтарь», «Прилив», «Пион»), три пейзажа («Озеро», «Маяк», «Дюны»), однотонный «Графит» и своя фотография (обои действуют только внутри Тихо).
-- **Тонкая настройка вида.** Отключение часов, даты, подписей и контурных значков, личная заметка на главном экране, выбор шрифта (`Onest` или книжный) и размера подписей.
-- **Значки.** Собственные контурные значки для распространённых приложений, монохромные слои адаптивных иконок на Android 13+, исходные иконки и системный бейдж для остальных приложений, закреплённых ярлыков и рабочего профиля.
-- **Темы и доступность.** Системная, светлая, тёмная и чёрная AMOLED-темы для библиотеки, настроек и виджетов. Отдельное отключение прозрачности, анимаций, автооткрытия клавиатуры и тактильного отклика. Поддержка крупного шрифта, фокуса клавиатуры и озвучиваемых названий.
-- **Умный поиск.** Русский и английский интерфейс; поиск учитывает переименования, исходные названия, транслитерацию, диакритику и ошибочную русскую/английскую раскладку.
-- **Настоящие виджеты Android.** Закрепление на главной или на отдельной странице с календарём, изменение порядка и высоты, повторная настройка и удаление.
-- **Без сети и слежки.** В манифесте нет разрешения `INTERNET` — никакой рекламы, аккаунтов, телеметрии и облаков.
+- **Radial orbit.** Six fixed slots around the planet; once you have more than six favorites, a page switcher appears beneath the orbit ("Orbit 1", "Orbit 2", etc.).
+- **Cosmic scenes and landscapes.** Three scenes with matching planets (Amber, Tide, Rose), three landscapes (Lake, Lighthouse, Dunes), solid Graphite, and custom photo wallpaper (applied only inside Tiho).
+- **Fine visual control.** Toggle the clock, date, labels, and line icons independently, add a personal note on the home screen, and choose the label font (`Onest` or serif) and size.
+- **Icons.** Custom line icons for common apps, adaptive monochrome icon layers on Android 13+, and original icons with system badges for other apps, pinned shortcuts, and work profile apps.
+- **Themes and accessibility.** System, light, dark, and true-black AMOLED themes for the library, settings, and widgets. Transparency, animations, auto-opening keyboard, and haptic feedback can each be disabled separately. Supports large system font sizes, keyboard focus, and screen-reader labels.
+- **Smart search.** English and Russian UI; search matches custom aliases, original app names, transliteration, diacritics, and mistyped Russian/English keyboard layouts.
+- **Real Android widgets.** Pin widgets to the home screen or the dedicated widgets page with calendar, reorder and resize them, reconfigure, or remove them.
+- **Offline and private.** No `INTERNET` permission in the manifest — no ads, accounts, telemetry, or cloud services.
 
-## Управление
+## Controls
 
-| Действие | Как выполнить |
+| Action | How to perform |
 | --- | --- |
-| Быстрый запуск с орбиты | Коснитесь планеты и проведите палец к нужному значку, затем отпустите. Возврат в центр отменяет запуск. Любой значок можно нажать и напрямую. |
-| Поиск | Коснитесь планеты в центре или выберите «Поиск» в библиотеке. Клавиша ввода открывает первый результат. |
-| Несколько орбит | Если избранных приложений больше шести, под орбитой появляется переключатель страниц («Орбита 1», «Орбита 2» и т. д.). |
-| Библиотека | Проведите вверх по свободному месту или нажмите «Приложения» внизу слева. Вверху переключаются сетка и список. |
-| Виджеты | Нажмите «Виджеты» внизу справа или проведите вбок по фону. |
-| Настройка главной | Удерживайте фон или нажмите кнопку настроек внизу по центру. |
-| Избранное и позиции | В меню главной откройте «Избранное». Нажмите на свободный «+», чтобы добавить приложение, или выберите значок, чтобы переместить, заменить или убрать его. |
-| Действия с приложением | Удерживайте его значок в библиотеке: добавление на главную, переименование, скрытие, сведения и удаление через Android. |
-| Будильник и календарь | Нажмите часы или дату. На странице виджетов нажатие на месяц раскрывает календарь. |
-| Обои | В меню главной откройте «Обои». Проведите вбок по предпросмотру или выберите миниатюру, затем нажмите «Применить». |
+| Quick orbit launch | Touch the planet, drag toward the target icon, and release. Returning to the center cancels the launch. Any icon can also be tapped directly. |
+| Search | Tap the planet at the center, or open Search in the app library. Pressing Enter launches the first result. |
+| Multiple orbits | When you have more than six favorites, a page switcher appears beneath the orbit ("Orbit 1", "Orbit 2", etc.). |
+| App library | Swipe up on empty space or tap Apps in the bottom-left corner. Switch between grid and list at the top. |
+| Widgets | Tap Widgets in the bottom-right corner or swipe sideways on the background. |
+| Home menu | Long-press the background or tap the settings button in the bottom center. |
+| Favorites and slots | Open Favorites from the home menu. Tap an empty `+` slot to add an app, or select an icon to move, replace, or remove it. |
+| App actions | Long-press an app icon in the library to add it to home, rename, hide, open app info, or uninstall via Android. |
+| Alarms and calendar | Tap the clock or date. On the widgets page, tap the month header to expand the calendar. |
+| Wallpapers | Open Wallpapers from the home menu. Swipe sideways on the preview or tap a thumbnail, then tap Apply. |
 
-Если на главной закреплены виджеты, экран прокручивается, а нижняя панель действий остаётся на месте. Внутри виджета его собственный список получает жест первым.
+When widgets are pinned to the home screen, the page scrolls while the bottom action bar stays anchored. Scrollable lists inside widgets receive touch gestures first.
 
-## Установка
+## Installation
 
-1. Перенесите собранный `tiho-3.0.0.apk` на телефон (после локальной сборки он лежит в `artifacts/tiho-3.0.0.apk`), откройте файл и подтвердите установку в Android.
-2. При обновлении поверх предыдущей сборки Тихо с той же подписью сохраняются настройки, порядок приложений, позиции на орбитах и привязки виджетов. Удаление приложения стирает локальные данные.
-3. Чтобы назначить Тихо основным лаунчером, откройте меню главного экрана и выберите «Сделать основным» (или «Настройки» → «Основной лаунчер»). Для возврата к прежнему рабочему столу смените приложение главного экрана в системных настройках Android.
+1. Copy the built `tiho-3.0.0.apk` to your phone (after a local build it is placed at `artifacts/tiho-3.0.0.apk`), open it, and confirm installation in Android.
+2. Updating over a previous Tiho build signed with the same key preserves settings, app order, orbit slot positions, and widget bindings. Uninstalling wipes local data.
+3. To set Tiho as your default launcher, open the home menu and select "Set as default" (or Settings → Default launcher). To switch back, change the default home app in Android system settings.
 
-### Виджеты и календарь
+### Widgets and calendar
 
-- «Добавить виджет» в меню главной помещает виджет на рабочий стол; кнопка «+» на странице виджетов добавляет его на эту страницу. При необходимости Android запрашивает разрешение и открывает настройки поставщика.
-- В меню у виджета можно перенести его на главную или убрать оттуда, изменить порядок, высоту, повторно настроить или удалить.
-- Встроенный календарь не читает события: нажатие на день передаёт выбранную дату установленному календарю. Для внешних запросов на закрепление виджетов и ярлыков может понадобиться назначить Тихо основным лаунчером.
+- "Add widget" in the home menu places a widget on the home screen; the `+` button on the widgets page adds it there instead. Android prompts for permission and opens the provider's configuration screen when required.
+- A widget's menu lets you move it to or from the home screen, reorder it, adjust its height, reconfigure, or remove it.
+- The built-in calendar does not read events: tapping a day passes the selected date to your installed calendar app. External pin requests for widgets and shortcuts may require Tiho to be set as the default launcher.
 
-## Данные и приватность
+## Data and privacy
 
-- Приложение запрашивает только разрешения для работы с виджетами (`BIND_APPWIDGET`) и системного удаления приложений (`REQUEST_DELETE_PACKAGES`). Доступа к интернету нет.
-- Скрытые приложения возвращаются через «Настройки» → «Скрытые приложения».
-- Для своего фона выберите «Фото» и откройте изображение через системный диалог. Тихо хранит локальную уменьшенную копию; при выборе другого фона она удаляется, а исходный файл не меняется (лимит входного файла — 48 МиБ).
-- В «Настройках» доступен экспорт и импорт JSON через системный выбор файла: настройки, заметка, идентификаторы приложений, переименования, избранное, позиции на орбитах (`orbitSlots`), скрытые приложения и описание расположения виджетов. Личная фотография и системные идентификаторы экземпляров виджетов исключаются.
+- Only permissions for widget hosting (`BIND_APPWIDGET`) and system uninstall requests (`REQUEST_DELETE_PACKAGES`) are declared. There is no internet access.
+- Hidden apps can be restored under Settings → Hidden apps.
+- For a custom wallpaper, pick Photo and choose an image through the system file picker. Tiho stores a local downscaled copy; selecting another wallpaper deletes it, and the original file is never modified (48 MiB input limit).
+- Settings includes JSON export and import through the system file picker. The backup stores preferences, personal note, app identifiers, renames, favorites, orbit positions (`orbitSlots`), hidden apps, and widget layout metadata. Personal photos and system widget instance IDs are excluded.
 
-## Сборка из исходников
+## Build from source
 
-Требования: **JDK 17**, **Android SDK Platform 36**, **Build Tools 36.0.0** и Gradle Wrapper из репозитория (`minSdk 26`, `targetSdk 36`).
+Requirements: **JDK 17**, **Android SDK Platform 36**, **Build Tools 36.0.0**, and the repository's Gradle Wrapper (`minSdk 26`, `targetSdk 36`).
 
-### Отладочная сборка и тесты
+### Debug build and unit tests
 
 ```bash
 export JAVA_HOME=/path/to/jdk-17
@@ -104,76 +106,76 @@ export ANDROID_HOME=/path/to/android-sdk
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### Выпускной подписанный APK
+### Signed release APK
 
 ```bash
 bash scripts/build-release.sh
 ```
 
-Скрипт выполняет выпускную сборку с R8 (`minifyEnabled true`, `shrinkResources true`), модульные тесты, Android Lint, `zipalign` и подпись `apksigner`. Результат сохраняется в `artifacts/tiho-3.0.0.apk`.
+The script runs the release build with R8 (`minifyEnabled true`, `shrinkResources true`), unit tests, Android Lint, `zipalign`, and `apksigner`. Output is saved to `artifacts/tiho-3.0.0.apk`.
 
-> При первой сборке создаётся локальный ключ в `.keys/`. Сохраните его отдельно: для обновлений поверх своей установки Android требует прежнюю подпись.
+> On the first run, a local signing key is created inside `.keys/`. Back it up separately: Android requires the same signature for future in-place upgrades.
 
-## Архитектура
+## Architecture
 
-Приложение написано на чистом Java 17 с Android Views и Canvas, без сторонних UI-фреймворков.
+Written in plain Java 17 using Android Views and Canvas, with no third-party UI frameworks.
 
 ```text
 .
 ├── app/src/main/
 │   ├── java/app/tiho/launcher/
-│   │   ├── MainActivity.java       # Координация экранов, жестов и системных запросов
-│   │   ├── HomeScreen.java         # Главный экран: часы, дата, заметка, виджеты, панель действий
-│   │   ├── OrbitView.java          # Радиальная орбита, планеты и жест запуска с отменой
-│   │   ├── Orbit.java              # Геометрия 6 секторов, гистерезис и инварианты слотов
-│   │   ├── Planet.java             # Отрисовка объёмных планет и колец
-│   │   ├── Backdrop.java           # Сцены, пейзажи, «Графит» и размытие фонов
-│   │   ├── PhotoWallpaper.java     # Локальная копия фото с учётом EXIF-поворота
-│   │   ├── AppScreen.java          # Библиотека (сетка/список), поиск и контекстное меню
-│   │   ├── LetterRail.java         # Буквенный указатель для быстрого перехода
-│   │   ├── Search.java             # Поиск с транслитерацией и раскладкой RU/EN
-│   │   ├── FavoriteScreen.java     # Управление избранным и позициями на орбите
-│   │   ├── WidgetScreen.java       # Страница виджетов и управление ими
-│   │   ├── CalendarCard.java       # Встроенная карточка календаря без доступа к событиям
-│   │   ├── WallpaperScreen.java    # Предпросмотр и применение обоев
-│   │   ├── SettingsScreen.java     # Настройки, темы, скрытые приложения, JSON-бэкап
-│   │   ├── Store.java              # Хранение состояния, миграции и валидация JSON
-│   │   ├── Design.java             # Палитры, типографика и токены интерфейса
-│   │   └── Glyph.java              # Контурные значки и иконки элементов управления
-│   └── res/                        # Шрифт Onest, сцены WebP, ресурсы RU/EN, адаптивная иконка
-├── app/src/test/                   # Модульные тесты JUnit (SearchTest, OrbitTest)
-├── app/src/androidTest/            # Инструментальные проверки StateChecks
-├── widget-fixture/                 # Тестовый модуль виджетов (только для эмулятора)
-├── scripts/                        # Скрипт релизной сборки и UI-сценарии
-├── docs/                           # Скриншоты и протоколы проверок прошлых версий
-└── third-party/                    # Лицензии сторонних компонентов и шрифта Onest
+│   │   ├── MainActivity.java       # Coordinates screens, gestures, and system requests
+│   │   ├── HomeScreen.java         # Home screen: clock, date, note, widgets, action bar
+│   │   ├── OrbitView.java          # Radial orbit, planet rendering, and cancelable drag gesture
+│   │   ├── Orbit.java              # 6-sector geometry, hysteresis, and slot invariants
+│   │   ├── Planet.java             # 3D-shaded planet and ring drawing
+│   │   ├── Backdrop.java           # Cosmic scenes, landscapes, Graphite, and background blur
+│   │   ├── PhotoWallpaper.java     # Local photo copy with EXIF orientation handling
+│   │   ├── AppScreen.java          # App library (grid/list), search, and context menu
+│   │   ├── LetterRail.java         # Alphabetical fast-scroll rail
+│   │   ├── Search.java             # Search with transliteration and RU/EN layout mapping
+│   │   ├── FavoriteScreen.java     # Favorite apps and orbit slot editor
+│   │   ├── WidgetScreen.java       # Widgets page and management actions
+│   │   ├── CalendarCard.java       # Built-in calendar card with no event-reading permission
+│   │   ├── WallpaperScreen.java    # Wallpaper preview and apply flow
+│   │   ├── SettingsScreen.java     # Preferences, themes, hidden apps, JSON backup
+│   │   ├── Store.java              # State persistence, migrations, and JSON validation
+│   │   ├── Design.java             # Palettes, typography, and UI tokens
+│   │   └── Glyph.java              # Line icons and control glyphs
+│   └── res/                        # Onest font, WebP scenes, EN/RU resources, adaptive icon
+├── app/src/test/                   # JUnit unit tests (SearchTest, OrbitTest)
+├── app/src/androidTest/            # Instrumented StateChecks suite
+├── widget-fixture/                 # Test widget provider module (emulator only)
+├── scripts/                        # Release build script and UI automation scripts
+├── docs/                           # Screenshots and validation logs for prior versions
+└── third-party/                    # Third-party and Onest font licenses
 ```
 
-## Проверки
+## Verification
 
-Актуальный протокол для 3.0.0 (`versionCode 7`) описан в [VALIDATION.md](VALIDATION.md):
+The current verification report for 3.0.0 (`versionCode 7`) is in [VALIDATION.md](VALIDATION.md):
 
-- **Сборка и анализ:** `:app:assembleRelease` (R8 + shrinkResources), `:app:assembleDebug`, `:app:lintRelease` — 0 ошибок.
-- **Модульные тесты JUnit:** 18 тестов (`11` в `SearchTest`, `7` в `OrbitTest`).
-- **Инструментальные проверки:** все 69 проверок `StateChecks` пройдены на эмуляторе Android 15 (`Tiho_API35`).
-- **Обновление:** проверена установка `tiho-3.0.0.apk` поверх `2.0.0` без потери данных; отпечаток сертификата SHA-256 совпадает с версиями `1.4.0` и `2.0.0`.
-- **CI:** при каждом `push` и `pull_request` запускается [.github/workflows/android.yml](.github/workflows/android.yml).
+- **Build and lint:** `:app:assembleRelease` (R8 + shrinkResources), `:app:assembleDebug`, `:app:lintRelease` — 0 errors.
+- **JUnit unit tests:** 18 tests (`11` in `SearchTest`, `7` in `OrbitTest`).
+- **Instrumented checks:** All 69 `StateChecks` assertions passed on an Android 15 emulator (`Tiho_API35`).
+- **Upgrade check:** Installing `tiho-3.0.0.apk` over `2.0.0` preserved data; the SHA-256 signing certificate fingerprint matches `1.4.0` and `2.0.0`.
+- **CI:** [.github/workflows/android.yml](.github/workflows/android.yml) runs on every `push` and `pull_request`.
 
 <details>
-<summary><b>Эволюция интерфейса: от «Горизонта» (2.0) к «Орбите» (3.0)</b></summary>
+<summary><b>UI evolution: from Horizon (2.0) to Orbit (3.0)</b></summary>
 
 <br />
 
-В версии 2.0 главный экран сочетал пейзаж, крупные часы слева, пять значков в ряд и нижнюю строку поиска. В версии 3.0 композиция и механика переработаны вокруг центральной планеты и радиальной орбиты — подробнее об этом в [PRODUCT.md](PRODUCT.md).
+Version 2.0 paired a full-screen landscape with left-aligned clock digits, a five-icon row, and a bottom search bar. Version 3.0 reimagines both composition and interaction around a central planet and radial orbit — see [PRODUCT.md](PRODUCT.md) for details.
 
-| 2.0 · Горизонт | 3.0 · Орбита |
+| 2.0 · Horizon | 3.0 · Orbit |
 | :---: | :---: |
-| <img src="docs/screenshots/history-v2-horizon.webp" width="230" alt="Главный экран Тихо 2.0 Горизонт" /> | <img src="docs/screenshots/home-amber.webp" width="230" alt="Главный экран Тихо 3.0 Орбита" /> |
+| <img src="docs/screenshots/history-v2-horizon.webp" width="230" alt="Tiho 2.0 Horizon home screen" /> | <img src="docs/screenshots/home-amber.webp" width="230" alt="Tiho 3.0 Orbit home screen" /> |
 
-История проверок: [1.0](docs/VALIDATION-1.0.md) · [1.1 Material 3](docs/VALIDATION-1.1.md) · [1.2 Текст](docs/VALIDATION-1.2.md) · [1.3 Стекло](docs/VALIDATION-1.3.md) · [1.4 Сетка](docs/VALIDATION-1.4.md) · [2.0 Горизонт](docs/VALIDATION-2.0.md) · [3.0 Орбита](docs/VALIDATION-3.0.md)
+Validation history: [1.0](docs/VALIDATION-1.0.md) · [1.1 Material 3](docs/VALIDATION-1.1.md) · [1.2 Text](docs/VALIDATION-1.2.md) · [1.3 Glass](docs/VALIDATION-1.3.md) · [1.4 Grid](docs/VALIDATION-1.4.md) · [2.0 Horizon](docs/VALIDATION-2.0.md) · [3.0 Orbit](docs/VALIDATION-3.0.md)
 
 </details>
 
-## Происхождение ресурсов
+## Asset provenance
 
-Код и ресурсы Olauncher в проект не включены. Иллюстрации и текстуры планет подготовлены специально для Тихо. Значки элементов управления нарисованы в коде. Шрифт **Onest** распространяется по лицензии SIL OFL 1.1. Полные тексты лицензий доступны в настройках приложения и в [third-party/NOTICE.txt](third-party/NOTICE.txt).
+No Olauncher source code or resources are included. Landscape artwork and planet textures were created specifically for Tiho. Control icons are drawn in code. The **Onest** typeface is licensed under SIL OFL 1.1. Full license texts are available in app settings and in [third-party/NOTICE.txt](third-party/NOTICE.txt).

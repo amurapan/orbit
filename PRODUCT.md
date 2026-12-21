@@ -1,4 +1,4 @@
-# Тихо
+# Tiho
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
@@ -7,43 +7,43 @@ android
 
 ## Stack
 
-Нативный лаунчер Android на Java 17. Android Views, Canvas, AndroidX AppCompat, LauncherApps и AppWidgetHost. Минимальная версия Android 8.0.
+Native Android launcher in Java 17. Android Views, Canvas, AndroidX AppCompat, LauncherApps, and AppWidgetHost. Minimum version: Android 8.0.
 
 ## Users
 
-Владелец Android, который часто возвращается на главный экран, запускает одни и те же приложения и настраивает телефон под себя. Интерфейс доступен на русском и английском.
+An Android owner who returns to the home screen frequently, launches the same set of apps, and customizes the device to their taste. The interface supports English and Russian.
 
 ## Product Purpose
 
-Дать избранным приложениям запоминающиеся места, обеспечить быстрый доступ к остальным приложениям и настоящим Android-виджетам.
+Give favorite apps memorable positions while keeping fast access to all other apps and real Android widgets.
 
 ## Positioning
 
-Самостоятельный домашний экран со своим способом запуска. Пользователь поручил выбрать оригинальный дизайн и пересмотреть механику.
+An independent home screen with its own launch interaction. The owner asked for an original design and a rethink of the core mechanic.
 
 ## Operating Context
 
-Одна рука, короткие визиты в течение дня, пальцы разного размера. Дома и на улице. Лаунчер должен оставаться удобным в горизонтальной ориентации и на узких экранах.
+One-handed use, brief visits throughout the day, varying finger sizes, indoors and outdoors. The launcher should stay comfortable in landscape orientation and on narrow screens.
 
 ## Capabilities and Constraints
 
-Локальные настройки, собственные обои, поиск, переименование и скрытие приложений, системная роль домашнего экрана, рабочий профиль, виджеты и ярлыки. Без разрешения на сеть. Сохранять данные при обновлении. Сохранять источник значка и системный бейдж рабочего профиля.
+Local preferences, custom wallpapers, search, renaming and hiding apps, system home role, work profile support, widgets, and pinned shortcuts. No internet permission. Preserve data across upgrades. Keep source app icons and system work-profile badges.
 
 ## Brand Commitments
 
-Спокойное визуальное пространство, оригинальная графика, простой разговорный язык. Избегать визуальной перегрузки и обязательного обучения.
+Calm visual space, original artwork, and plain conversational language. Avoid visual clutter and mandatory onboarding.
 
 ## Evidence on Hand
 
-Владелец отметил сходство версии 2.0 с привычным рабочим столом Samsung. Экран 2.0 сочетал цифровые часы слева, пейзаж, пять значков в ряд и нижнюю строку поиска. Самостоятельность нужна и в композиции экрана, и в повседневном действии.
+The owner noted that version 2.0 felt too close to a standard Samsung home screen. The 2.0 screen combined digital clock digits on the left, a landscape, five icons in a row, and a bottom search bar. Distinctiveness is needed in both composition and everyday interaction.
 
 ## Product Principles
 
-- Быстрые жесты дополняют прямое касание.
-- Место приложения задаёт человек. Порядок не зависит от статистики запусков.
-- Отмена жеста должна быть доступна до запуска.
-- Пользователь сохраняет контроль над фоном, подписями, движением и вибрацией.
+- Quick gestures complement direct tapping.
+- App positions are chosen by the user. Order never depends on launch statistics.
+- Canceling a gesture must remain possible before launching.
+- The user stays in control of background, labels, motion, and haptics.
 
 ## Accessibility & Inclusion
 
-Поддерживать крупный системный шрифт, фокус клавиатуры и озвучиваемые названия. Минимальная активная область 48 dp. Учитывать системное отключение анимаций. Передавать состояние формой, текстом и цветом.
+Support large system fonts, keyboard focus, and screen-reader labels. Minimum touch target size is 48 dp. Respect system animation scaling. Communicate state through shape, text, and color.
